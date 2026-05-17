@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CliniGuide - Clinical Decision Support System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#eef5ff;
+    color:#1b2b52;
+    overflow-x:hidden;
+}
+
+.sidebar{
+    width:280px;
+    height:100vh;
+    background:linear-gradient(to bottom,#0a2a66,#1351c4,#1d71f2);
+    position:fixed;
+    left:0;
+    top:0;
+    padding:35px 20px;
+    overflow-y:auto;
+    box-shadow:5px 0 25px rgba(0,0,0,0.2);
+}
+
+.logo{text-align:center;margin-bottom:40px;}
+.logo h1{color:white;font-size:36px;font-weight:700;}
+.logo p{color:#dce8ff;font-size:14px;}
+
+.nav-btn{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+.nav-btn:hover{background:white;color:#0a2a66;transform:translateX(5px);}
+
+.main-content{margin-left:280px;padding:40px;}
+.page{display:none;}
+.active{display:block;}
+
+.hero{
+    background:linear-gradient(rgba(10,42,102,0.8),rgba(29,113,242,0.8)),url('https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    padding:120px 40px;
+    border-radius:30px;
+    color:white;
+}
+.hero h2{font-size:55px;margin-bottom:20px;}
+.hero p{max-width:900px;line-height:1.8;font-size:18px;}
+
+.card{background:white;padding:35px;border-radius:25px;margin-top:35px;box-shadow:0 10px 25px rgba(0,0,0,0.08);}
+.section-title{color:#0a2a66;font-size:35px;margin-bottom:25px;}
+
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.full{grid-column:1/3;}
+
+label{display:block;margin-bottom:8px;font-weight:600;}
+input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px solid #c4d8ff;background:#f7fbff;}
+
+.submit-btn{background:linear-gradient(to right,#0a2a66,#1d71f2);color:white;border:none;padding:16px;border-radius:15px;cursor:pointer;}
+
+.search-box{margin-bottom:20px;}
+table{width:100%;border-collapse:collapse;margin-top:20px;}
+table th,td{border:1px solid #dce8ff;padding:12px;text-align:center;}
+table th{background:#0a2a66;color:white;}
+.action-btn{background:#dc3545;color:white;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;margin-right:5px;}
+.edit-btn{background:#1d71f2;color:white;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;}
+
+.recommendation{
+    background:#eaf3ff;
+    border-left:6px solid #1d71f2;
+    padding:25px;
+    border-radius:18px;
+    margin-top:25px;
+}
+
+.dev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:30px;}
+.dev-card{background:linear-gradient(to bottom right,#ffffff,#dcebff);padding:25px;border-radius:20px;text-align:center;}
+.dev-card h3{color:#0a2a66;}
+
+.triage-badge{display:inline-block;padding:6px 12px;border-radius:20px;color:white;font-weight:600;font-size:12px;}
+.red{background:#e74c3c;}
+.yellow{background:#f1c40f;color:black;}
+.green{background:#2ecc71;}
+
+@media(max-width:768px){
+    .sidebar{position:relative;width:100%;height:auto;}
+    .main-content{margin-left:0;padding:20px;}
+    form{grid-template-columns:1fr;}
+    .full{grid-column:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<div class="logo">
+<h1>CliniGuide</h1>
+<p>Clinical Decision Support System</p>
+</div>
+
+<button class="nav-btn" onclick="showPage('home')">Home</button>
+<button class="nav-btn" onclick="showPage('patient')">Patient Information</button>
+<button class="nav-btn" onclick="showPage('records')">Patient Records</button>
+<button class="nav-btn" onclick="showPage('contact')">Contact Information</button>
+</div>
+
+<div class="main-content">
+
+<section id="home" class="page active">
+<div class="hero">
+<h2>CliniGuide</h2>
+<p>A Clinical Decision Support System (CDSS) an advanced digital tool that supports healthcare professionals in clinical decision-making by systematically analyzing patient information and generating evidence-based recommendations to guide safe, accurate, and effective patient care.</p>
+</div>
+</section>
+
+<section id="patient" class="page">
+<div class="card">
+<h2 class="section-title">Patient Information</h2>
+
+<form id="patientForm">
+
+<input id="patientId" placeholder="Patient Number" required>
+<input id="name" placeholder="Full Name" required>
+<select id="gender"><option>Male</option><option>Female</option></select>
+<input id="age" type="number" placeholder="Age">
+<input id="dateAdmitted" type="date">
+<input id="physician" placeholder="Attending Physician">
+<input id="bp" placeholder="Blood Pressure (mmHg e.g. 120/80)">
+<input id="temp" placeholder="Temperature (°C)">
+<input id="hr" placeholder="Heart Rate (bpm)">
+<input id="rr" placeholder="Respiratory Rate (cpm)">
+<input id="spo2" placeholder="Oxygen Saturation (%)">
+
+<div class="full">
+<button class="submit-btn" type="submit">Save Patient</button>
+</div>
+
+</form>
+
+<div class="recommendation" id="recommendation">Clinical recommendations will appear here.</div>
+</div>
+</section>
+
+<section id="records" class="page">
+<div class="card">
+<h2 class="section-title">Patient Records</h2>
+<input id="searchPatient" onkeyup="searchPatient()" placeholder="Search by ID or Name">
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Gender</th>
+<th>Age</th>
+<th>Date Admitted</th>
+<th>Physician</th>
+<th>BP</th>
+<th>Temp</th>
+<th>HR</th>
+<th>RR</th>
+<th>SpO2</th>
+<th>Action</th>
+<th>Triage</th>
+</tr>
+</thead>
+<tbody id="patientTable"></tbody>
+</table>
+</div>
+</section>
+
+<section id="contact" class="page">
+<div class="card">
+<h2 class="section-title">Contact Information</h2>
+<p><strong>Email:</strong> support@cdsssystem.com</p>
+<p><strong>Phone:</strong> +63 915 345 6789</p>
+<p><strong>Location:</strong> Ozamiz City, Philippines</p>
+<p><strong>Office Location:</strong><br>5R2R+386, H.T. Feliciano St, Ozamiz</p>
+
+<div class="dev-grid">
+<div class="dev-card"><h3>Tisha Erinn J. Daradar</h3><p>Lead Software Engineer</p></div>
+<div class="dev-card"><h3>Lady Angel B. Fabia</h3><p>UI/UX Designer</p></div>
+<div class="dev-card"><h3>Aldrid B. Arado</h3><p>Front-End Developer</p></div>
+<div class="dev-card"><h3>Jules L. Talip</h3><p>Back-End Developer</p></div>
+<div class="dev-card"><h3>Maryelle N. Buhion</h3><p>Database Admin</p></div>
+<div class="dev-card"><h3>Janiella Orbillo</h3><p>Clinical Analyst</p></div>
+</div>
+</div>
+</section>
+
+</div>
+
+<script>
+
+function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+let patients=[
+['P-1001','Lady Angel B. Fabia','Female',22,'2026-05-12','Dr. Santos','120/80','36.8','78','18','98'],
+['P-1002','Aldrid B. Arado','Male',23,'2026-05-13','Dr. Cruz','130/85','38.2','102','22','96'],
+['P-1003','Jules L. Talip','Male',21,'2026-05-14','Dr. Reyes','118/75','36.7','80','18','99'],
+['P-1004','Maryelle N. Buhion','Female',22,'2026-05-15','Dr. Garcia','125/82','39.0','95','20','97'],
+['P-1005','Janiella Orbillo','Female',21,'2026-05-16','Dr. Flores','135/90','37.5','105','26','93']
+];
+
+let editIndex = -1;
+const table=document.getElementById('patientTable');
+
+function triage(temp,hr,rr,spo2,bp){
+    if(spo2<90||hr>130||bp.includes('180')) return 'red';
+    if(temp>37.5||hr>100||rr>20||spo2<95) return 'yellow';
+    return 'green';
+}
+
+function render(){
+    table.innerHTML='';
+
+    patients.forEach((p,i)=>{
+        let level=triage(parseFloat(p[7]),parseFloat(p[8]),parseFloat(p[9]),parseFloat(p[10]),p[6]);
+
+        table.innerHTML+=`
+        <tr>
+        <td>${p[0]}</td>
+        <td>${p[1]}</td>
+        <td>${p[2]}</td>
+        <td>${p[3]}</td>
+        <td>${p[4]}</td>
+        <td>${p[5]}</td>
+        <td>${p[6]}</td>
+        <td>${p[7]}°C</td>
+        <td>${p[8]} bpm</td>
+        <td>${p[9]} cpm</td>
+        <td>${p[10]}%</td>
+        <td>
+            <button class='edit-btn' onclick='startEdit(${i})'>Edit</button>
+            <button class='action-btn' onclick='deleteRow(${i})'>Delete</button>
+        </td>
+        <td><span class='triage-badge ${level}'>${level.toUpperCase()}</span></td>
+        </tr>`;
+    });
+}
+
+function deleteRow(i){
+    patients.splice(i,1);
+    render();
+}
+
+function startEdit(i){
+    let p=patients[i];
+    editIndex=i;
+
+    document.getElementById('patientId').value=p[0];
+    document.getElementById('name').value=p[1];
+    document.getElementById('gender').value=p[2];
+    document.getElementById('age').value=p[3];
+    document.getElementById('dateAdmitted').value=p[4];
+    document.getElementById('physician').value=p[5];
+    document.getElementById('bp').value=p[6];
+    document.getElementById('temp').value=p[7];
+    document.getElementById('hr').value=p[8];
+    document.getElementById('rr').value=p[9];
+    document.getElementById('spo2').value=p[10];
+
+    showPage('patient');
+}
+
+/* =========================
+SEARCH PATIENT
+========================= */
+
+function searchPatient(){
+
+    const input =
+    document.getElementById('searchPatient')
+    .value
+    .toLowerCase();
+
+    const rows =
+    table.getElementsByTagName('tr');
+
+    for(let i = 0; i < rows.length; i++){
+
+        const text =
+        rows[i].textContent.toLowerCase();
+
+        if(text.includes(input)){
+            rows[i].style.display = '';
+        }
+
+        else{
+            rows[i].style.display = 'none';
+        }
+
+    }
+
+}
+
+function analyze(bp,temp,hr,rr,spo2){
+
+    let msg='Stable patient.';
+
+    if(temp<36.5||temp>37.5) msg+=' Temperature abnormal.';
+    if(hr<60||hr>100) msg+=' Heart rate abnormal.';
+    if(rr<12||rr>16) msg+=' Respiratory rate abnormal.';
+    if(spo2<95) msg+=' Oxygen saturation low.';
+
+    let bpParts=bp.split('/');
+    if(bpParts.length==2){
+        let sys=parseInt(bpParts[0]);
+        let dia=parseInt(bpParts[1]);
+        if(sys<90||sys>120||dia<60||dia>80) msg+=' Blood pressure abnormal.';
+    }
+
+    return msg;
+}
+
+function addPatient(e){
+    e.preventDefault();
+
+    let bp=document.getElementById('bp').value;
+    let temp=parseFloat(document.getElementById('temp').value);
+    let hr=parseFloat(document.getElementById('hr').value);
+    let rr=parseFloat(document.getElementById('rr').value);
+    let spo2=parseFloat(document.getElementById('spo2').value);
+
+    let rec=analyze(bp,temp,hr,rr,spo2);
+
+    document.getElementById('recommendation').innerHTML=`<b>Clinical Recommendation:</b><br><br>${rec}`;
+
+    let newP=[
+        document.getElementById('patientId').value,
+        document.getElementById('name').value,
+        document.getElementById('gender').value,
+        document.getElementById('age').value,
+        document.getElementById('dateAdmitted').value,
+        document.getElementById('physician').value,
+        bp,temp,hr,rr,spo2
+    ];
+
+    if(editIndex>=0){
+        patients[editIndex]=newP;
+        editIndex=-1;
+    }else{
+        patients.push(newP);
+    }
+
+    render();
+    showPage('records');
+
+    document.getElementById('patientForm').reset();
+}
+
+document.getElementById('patientForm').addEventListener('submit',addPatient);
+
+render();
+
+</script>
+
+</body>
+</html>
